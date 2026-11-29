@@ -12,7 +12,8 @@ sub register {
     $app->hook(
         before_dispatch => sub {
             my $c = shift;
-            $c->languages($c->cookie('lutim_lang')) if $c->cookie('lutim_lang');
+            my $l = $c->cookie('lutim_lang');
+            $c->languages($l) if $l && $l =~ m/^([a-z]{2,3}|[a-z]{2,3}[_][a-z]{2,3})$/;
         }
     );
 }
