@@ -9,7 +9,7 @@ use Lutim::DB::Image;
 use DateTime;
 use Digest::file qw(digest_file_hex);
 use Text::Unidecode;
-use Data::Validate::URI qw(is_http_uri is_https_uri);
+use Data::Validate::URI qw(is_web_uri);
 use File::MimeInfo::Magic qw(mimetype extensions);
 use IO::Scalar;
 use Image::ExifTool;
@@ -306,13 +306,14 @@ sub add {
     }
     if(!defined($c->stash('stop_upload'))) {
         if (defined($file_url) && $file_url) {
-            if (is_http_uri($file_url) || is_https_uri($file_url)) {
+            if (is_web_uri($file_url) && $c->is_public_uri($file_url)) {
                 # Anti-flood protection
                 my $ip = $c->ip(1);
                 while (defined($c->app->{wait_for_it}->{$ip}) && (time - $c->app->{wait_for_it}->{$ip}) <= $c->config->{anti_flood_delay} ) {
                     sleep($c->config->{anti_flood_delay});
                 }
-                my $ua = Mojo::UserAgent->new;
+                # Allow one redirect, in case of a http -> https redirection (it’s quite common)
+                my $ua = Mojo::UserAgent->new->max_redirects(1);
                 my $res = $ua->get($file_url => {DNT => 1})->result;
                 if ($res->is_success) {
                     $file_url    = url_unescape $file_url;

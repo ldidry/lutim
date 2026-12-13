@@ -163,4 +163,25 @@ $t->post_ok('/c', form => { short => $rshort, token => $token })
       }
   );
 
+# Reject private/loopback URLs in lutim-file-url (SSRF protection)
+$t->post_ok('/' => form => { 'lutim-file-url' => 'http://[::1]/test.png', format => 'json' })
+  ->status_is(200)
+  ->json_is('/success' => false)
+  ->json_is('/msg/msg' => 'The URL is not valid.');
+$t->post_ok('/' => form => { 'lutim-file-url' => 'http://127.0.0.1/test.png', format => 'json' })
+  ->status_is(200)
+  ->json_is('/success' => false)
+  ->json_is('/msg/msg' => 'The URL is not valid.');
+$t->post_ok('/' => form => { 'lutim-file-url' => 'http://127.0.0.1:1/test.png', format => 'json' })
+  ->status_is(200)
+  ->json_is('/success' => false)
+  ->json_is('/msg/msg' => 'The URL is not valid.');
+$t->post_ok('/' => form => { 'lutim-file-url' => 'http://localhost/test.png', format => 'json' })
+  ->status_is(200)
+  ->json_is('/success' => false)
+  ->json_is('/msg/msg' => 'The URL is not valid.');
+
+is($m->is_public_uri('https://framagit.org/test.png'), 1, 'Test public URI detection with public URI.');
+isnt($m->is_public_uri('https://localhost/test.png'), 1, 'Test public URI detection with public URI.');
+
 done_testing();

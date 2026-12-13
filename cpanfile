@@ -2,7 +2,8 @@ requires 'Mojolicious', '>= 7.31';
 requires 'EV';
 requires 'IO::Socket::SSL';
 requires 'Net::SSLeay', '>= 1.81';
-requires 'Data::Validate::URI';
+requires 'Data::Validate::URI', '>= 0.07';
+requires 'Data::Validate::IP', '>= 0.31';
 requires 'Net::Domain::TLD', '>= 1.75'; # Must have the last version to handle (at least) .xyz and .link
 requires 'Mojolicious::Plugin::I18N';
 requires 'Mojolicious::Plugin::DebugDumperHelper';
@@ -25,6 +26,7 @@ requires 'Data::Entropy';
 requires 'List::MoreUtils', '> 0.33';
 requires 'Archive::Zip';
 requires 'ISO::639_1';
+requires 'Socket', '>= 2.043';
 
 feature 'postgresql', 'PostgreSQL support' => sub {
     requires 'Mojo::Pg';

@@ -2,6 +2,9 @@ Revision history for Lutim
 
 0.19.0 ????-??-??
 
+0.18.2 ????-??-??
+	- 🔒 — Prevent upload by URL feature to fetch internal URLs (#142)
+
 0.18.1 2026-11-29
 	- 🔒 — Ensure that language cookie looks like a language code
 

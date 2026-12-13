@@ -1640,6 +1640,22 @@ DISTRIBUTIONS
       Exporter 5.57
       ExtUtils::MakeMaker 0
       perl 5.008
+  IO-Socket-INET6-2.73
+    pathname: S/SH/SHLOMIF/IO-Socket-INET6-2.73.tar.gz
+    provides:
+      IO::Socket::INET6 2.73
+    requirements:
+      Carp 0
+      Errno 0
+      Exporter 0
+      IO::Socket 0
+      Module::Build 0.36
+      Socket 0
+      Socket6 0.12
+      Test::More 0
+      perl 5.008
+      strict 0
+      warnings 0
   IO-Socket-SSL-2.084
     pathname: S/SU/SULLR/IO-Socket-SSL-2.084.tar.gz
     provides:
@@ -3073,6 +3089,21 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       SQL::Abstract 2.0
       perl 5.016
+  Socket-2.043
+    pathname: P/PE/PEVANS/Socket-2.043.tar.gz
+    provides:
+      Socket 2.043
+    requirements:
+      ExtUtils::CBuilder 0
+      ExtUtils::Constant 0.23
+      ExtUtils::MakeMaker 0
+      perl 5.006001
+  Socket6-0.29
+    pathname: U/UM/UMEMOTO/Socket6-0.29.tar.gz
+    provides:
+      Socket6 0.29
+    requirements:
+      ExtUtils::MakeMaker 0
   Specio-0.48
     pathname: D/DR/DROLSKY/Specio-0.48.tar.gz
     provides:
@@ -3659,6 +3690,15 @@ DISTRIBUTIONS
       Fcntl 0
       URI 1.10
       perl 5.008001
+  XML-SAX-Base-1.09
+    pathname: G/GR/GRANTM/XML-SAX-Base-1.09.tar.gz
+    provides:
+      XML::SAX::Base 1.09
+      XML::SAX::Base::NoHandler 1.09
+      XML::SAX::Exception 1.09
+    requirements:
+      ExtUtils::MakeMaker 0
+      perl 5.008
   XString-0.005
     pathname: A/AT/ATOOMIC/XString-0.005.tar.gz
     provides:
@@ -3875,15 +3915,18 @@ DISTRIBUTIONS
     requirements:
       Authen::SASL 2.00
       Convert::ASN1 0.2
+      Digest::HMAC_MD5 0
       Digest::MD5 0
       ExtUtils::MakeMaker 6.59
       File::Basename 0
       File::Compare 0
       File::Path 0
+      GSSAPI 0
       HTTP::Negotiate 0
       HTTP::Response 0
       HTTP::Status 0
       IO::File 0
+      IO::Socket::INET6 0
       IO::Socket::SSL 1.26
       JSON 0
       LWP 0
@@ -3894,6 +3937,7 @@ DISTRIBUTIONS
       Text::Soundex 0
       Time::Local 0
       URI::ldap 1.1
+      XML::SAX::Base 0
       perl 5.008001
   strictures-2.000006
     pathname: H/HA/HAARG/strictures-2.000006.tar.gz

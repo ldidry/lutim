@@ -9,6 +9,8 @@ use DateTime;
 use Mojo::Util qw(decode);
 use ISO::639_1;
 use Digest::MD5 'md5';
+use Socket qw(:addrinfo SOCK_RAW);
+use Data::Validate::IP qw(is_public_ip);
 
 sub register {
     my ($self, $app) = @_;
@@ -54,6 +56,7 @@ sub register {
     $app->helper(delete_image       => \&_delete_image);
     $app->helper(iso639_native_name => \&_iso639_native_name);
     $app->helper(prefix             => \&_prefix);
+    $app->helper(is_public_uri      => \&_is_public_uri);
 }
 
 sub _pg {
@@ -356,6 +359,31 @@ sub _prefix {
     # Hack for prefix (subdir) handling
     $prefix .= '/' unless ($prefix =~ m#/$#);
     return $prefix;
+}
+
+sub _is_public_uri {
+    my $c = shift;
+
+    my $url  = shift;
+    my $host = Mojo::URL->new($url)->host;
+
+    # No host in the URL
+    return 0 unless defined($host) && length($host);
+
+    # Remove brackets around IPv6 address
+    $host =~ s/^\[|\]$//g;
+
+    # Resolve the domain name
+    my ($err, @res) = getaddrinfo($host, "", { socktype => SOCK_RAW });
+    return 0 if $err || !@res;
+
+    for my $ai (@res) {
+        my ($err, $ipaddr) = getnameinfo($ai->{addr}, NI_NUMERICHOST, NIx_NOSERV);
+        return 0 if $err;
+
+        return 0 unless is_public_ip($ipaddr)
+    }
+    return 1;
 }
 
 1;
