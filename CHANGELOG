@@ -2,6 +2,9 @@ Revision history for Lutim
 
 0.19.0 ????-??-??
 
+0.18.3 ????-??-??
+	- 🔒 — Update Image::ExifTool (CVE-2026-151084)
+
 0.18.2 2026-12-13
 	- 🔒 — Prevent upload by URL feature to fetch internal URLs (#142)
 

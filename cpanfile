@@ -21,7 +21,7 @@ requires 'Locale::Maketext';
 requires 'Locale::Maketext::Extract';
 requires 'File::MimeInfo';
 requires 'IO::Scalar';
-requires 'Image::ExifTool';
+requires 'Image::ExifTool', '>= 13.68';
 requires 'Data::Entropy';
 requires 'List::MoreUtils', '> 0.33';
 requires 'Archive::Zip';
