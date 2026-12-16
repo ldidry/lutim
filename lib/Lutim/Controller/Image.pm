@@ -489,15 +489,18 @@ sub add {
                     if ($mediatype ne 'image/svg+xml'
                         && $mediatype !~ m#image/(x-)?xcf#) {
                         # Remove the EXIF tags
-                        my $data = new IO::Scalar \$upload->slurp();
-                        my $et   = Image::ExifTool->new;
+                        open my $data, '<', \$upload->slurp();
+                        my $et   = new Image::ExifTool;
+
+                        # Use $data in Image::ExifTool object
+                        $et->ImageInfo($data);
 
                         # Remove all metadata
                         $et->SetNewValue('*');
 
-                        # Create a temporary IO::Scalar to write into
+                        # Create a temporary scalar to write into
                         my $temp;
-                        my $a = new IO::Scalar \$temp;
+                        open my $a, '>', \$temp;
                         $et->WriteInfo($data, $a);
 
                         # Update the uploaded file with it's no-tags clone

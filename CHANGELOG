@@ -2,6 +2,9 @@ Revision history for Lutim
 
 0.19.0 ????-??-??
 
+0.18.4 ????-??-??
+	- 🐛 — Fix bug with new version of Image::ExifTool
+
 0.18.3 2026-12-15
 	- 🔒 — Update Image::ExifTool (CVE-2026-151084)
 
